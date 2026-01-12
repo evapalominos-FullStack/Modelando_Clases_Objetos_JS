@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelando con class y Objet en JS</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; background-color: #f4f4f4; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h2 { color: #333; border-bottom: 2px solid #eee; }
+        pre { background: #272822; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto; }
+        .instruccion { color: #666; font-style: italic; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Resultados de las Clases</h1>
+        <p class="instruccion">Presiona <b>F12</b> y abre la pestaña "Consola" para ver los logs detallados.</p>
+        
+        <div id="output">
+     
+        </div>
+    </div>
+
+    <script>
+           class Alumno {
+            constructor(nombre, edad, carrera) {
+                this.nombre = nombre;
+                this.edad = edad;
+                this.carrera = carrera;
+            }
+            mostrarInfo() {
+                return `Alumno: ${this.nombre} | Edad: ${this.edad} | Carrera: ${this.carrera}`;
+            }
+        }
+
+
+        class BandaMusical {
+            constructor(nombre, genero, integrantes, discos) {
+                this.nombre = nombre;
+                this.genero = genero;
+                this.integrantes = integrantes;
+                this.discos = discos;
+            }
+            mostrarInfo() {
+                return `Banda: ${this.nombre} (${this.genero}) - Integrantes: ${this.integrantes.join(", ")}`;
+            }
+            listarDiscos() {
+                return `Discos: ${this.discos.join(", ")}`;
+            }
+        }
+
+
+        class Perro {
+            constructor(nombre, raza, edad) {
+                this.nombre = nombre;
+                this.raza = raza;
+                this.edad = edad;
+            }
+            mostrarInfo() {
+                return `Perro: ${this.nombre} | Raza: ${this.raza} | Edad: ${this.edad} años`;
+            }
+            ladrar() {
+                return "¡Guau guau! (El perro está ladrando)";
+            }
+        }
+
+ 
+        const outputDiv = document.getElementById('output');
+
+       
+        const alu = new Alumno("Eva Palominos", "55", "FullStack");
+        console.log(alu.mostrarInfo());
+
+     
+        const banda = new BandaMusical(
+            "Toto", 
+            "Rock en Ingles", 
+            ["Joseph Stanley Williams (voz principal),Steven Lee Lukather(Voz y Guitarra), David Frank Paich (Teclado"],
+            ["Discos publicados", "Toto", "Falling in Between", "TotoIV", "The Seven One", "Farenheit", "Tambu"]);
+
+        const miPerro = new Perro("Spike (Quiltro)", "Mestizo", 5);
+        console.log(miPerro.mostrarInfo());
+        console.log(miPerro.ladrar());
+
+        outputDiv.innerHTML = `
+            <h2>Alumno</h2>
+            <p>${alu.mostrarInfo()}</p>
+            
+            <h2>Banda Musical</h2>
+            <p>${banda.mostrarInfo()}</p>
+            <p><strong>${banda.listarDiscos()}</strong></p>
+5
+            <h2>Perro</h2>
+            <p>${miPerro.mostrarInfo()}</p>
+            <p><em>Acción: ${miPerro.ladrar()}</em></p>
+        `;
+    </script>
+</body>
+</html>
